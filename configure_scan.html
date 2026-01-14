@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Configure Scan – CloudGuard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<video autoplay muted loop id="bg-video">
+    <source src="/static/video/bg.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+    <h1>Configure Scan</h1>
+    <p class="subtitle">Select cloud accounts for security scanning</p>
+
+    <form method="POST" class="wizard">
+        <label>
+            <input type="checkbox" name="providers" value="AWS">
+            AWS Production (Connected)
+        </label>
+
+        <label>
+            <input type="checkbox" name="providers" value="Azure">
+            Azure Main (Connected)
+        </label>
+
+        <label>
+            <input type="checkbox" name="providers" value="GCP">
+            GCP Analytics (Connected)
+        </label>
+
+        <button type="submit" class="btn">Run Scan</button>
+    </form>
+</div>
+
+</body>
+</html>

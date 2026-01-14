@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Findings – CloudGuard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<video autoplay muted loop id="bg-video">
+    <source src="/static/video/bg.mp4" type="video/mp4">
+</video>
+
+<div class="container wide">
+    <h1>Security Findings</h1>
+
+    <div class="filters">
+        <a href="/findings">All</a>
+        <a href="/findings?severity=CRITICAL">Critical</a>
+        <a href="/findings?severity=HIGH">High</a>
+        <a href="/findings?provider=AWS">AWS</a>
+        <a href="/findings?provider=Azure">Azure</a>
+        <a href="/findings?provider=GCP">GCP</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>Severity</th>
+            <th>Finding</th>
+            <th>Resource</th>
+            <th>Provider</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for f in findings %}
+        <tr>
+            <td class="{{ f.severity|lower }}">{{ f.severity }}</td>
+            <td>{{ f.title }}</td>
+            <td>{{ f.resource }}</td>
+            <td>{{ f.provider }}</td>
+            <td>{{ f.status }}</td>
+            <td>{{ f.date }}</td>
+            <td>
+                <button class="icon">👁</button>
+                <button class="icon">✔</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

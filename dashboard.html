@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CloudGuard – Security Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<video autoplay muted loop id="bg-video">
+    <source src="/static/video/bg.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+    <h1>Security Dashboard</h1>
+    <p class="subtitle">Monitor your cloud infrastructure security posture</p>
+
+    <div class="cards">
+        <div class="card critical">Critical<br><span>{{ counts.CRITICAL }}</span></div>
+        <div class="card high">High<br><span>{{ counts.HIGH }}</span></div>
+        <div class="card medium">Medium<br><span>{{ counts.MEDIUM }}</span></div>
+        <div class="card low">Low<br><span>{{ counts.LOW }}</span></div>
+    </div>
+
+    <div class="section">
+        <h2>Security Score</h2>
+        <div class="score">{{ score }}</div>
+    </div>
+
+    <div class="section">
+        <h2>Cloud Provider Comparison</h2>
+        <div class="bar">AWS <span>{{ provider_scores.AWS }}%</span></div>
+        <div class="bar">Azure <span>{{ provider_scores.Azure }}%</span></div>
+        <div class="bar">GCP <span>{{ provider_scores.GCP }}%</span></div>
+    </div>
+
+    <div class="actions">
+        <a href="/configure-scan" class="btn">Configure Scan</a>
+        <a href="/findings" class="btn secondary">View Findings</a>
+    </div>
+</div>
+
+</body>
+</html>
